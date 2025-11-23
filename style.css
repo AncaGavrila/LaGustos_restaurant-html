@@ -1,0 +1,259 @@
+/* css/style.css */
+
+/* --- VARIABILE DE CULOARE (Usor de schimbat) --- */
+:root {
+    --primary-color: #ff6b6b; /* Rosu-Coral vibrant */
+    --secondary-color: #4ecdc4; /* Turcoaz pentru accente */
+    --dark-color: #2d3436;
+    --light-color: #f7fff7; /* Alb crem */
+    --accent-color: #ffe66d; /* Galben solar */
+}
+
+/* --- RESETARE --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    opacity: 0; /* Pentru animatia de fade-in */
+    animation: fadeInPage 1s forwards; /* Animatia de intrare */
+}
+
+/* --- ANIMATII --- */
+@keyframes fadeInPage {
+    to { opacity: 1; }
+}
+
+@keyframes slideInFromTop {
+    0% { transform: translateY(-50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- HEADER & NAVIGARE --- */
+header {
+    background: var(--dark-color);
+    color: white;
+    padding-top: 30px;
+    min-height: 70px;
+    border-bottom: 5px solid var(--secondary-color);
+    position: sticky; /* Meniul ramane sus */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.container {
+    width: 85%;
+    margin: auto;
+    overflow: hidden;
+}
+
+header #branding {
+    float: left;
+    animation: slideInFromTop 0.5s ease-out;
+}
+
+header #branding h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header nav {
+    float: right;
+    margin-top: 10px;
+}
+
+header li {
+    display: inline;
+    padding: 0 20px;
+}
+
+header a {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+    transition: all 0.3s ease; /* Tranzitie lina la culori */
+    position: relative;
+}
+
+/* Efect de subliniere la hover */
+header a::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    background: var(--secondary-color);
+    display: block;
+    transition: width 0.3s;
+}
+
+header a:hover::after {
+    width: 100%;
+}
+
+header a:hover {
+    color: var(--secondary-color);
+}
+
+header .current a {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* --- SHOWCASE (HERO) --- */
+#showcase {
+    min-height: 400px;
+    background: linear-gradient(to right, var(--primary-color), var(--accent-color)); /* Gradient colorat */
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom-right-radius: 50% 20px;
+    border-bottom-left-radius: 50% 20px;
+}
+
+#showcase h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* --- BUTOANE --- */
+.button {
+    display: inline-block;
+    background: var(--dark-color);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 30px;
+    margin-top: 20px;
+    transition: transform 0.3s ease, background 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    transform: scale(1.1); /* Se mareste putin la hover */
+    background: var(--secondary-color);
+    color: var(--dark-color);
+}
+
+/* --- LAYOUT (GRID/FLEX) --- */
+#boxes {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    width: 30%;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid var(--primary-color);
+    animation: popIn 0.6s ease-out; /* Animatie la incarcare */
+}
+
+/* Efect de ridicare la hover pe carduri */
+.box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 20px rgba(0,0,0,0.2);
+    background-color: #fffae6;
+}
+
+.box h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.box img {
+    width: 100%;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* --- INPUTURI FORMULAR --- */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* --- FOOTER --- */
+footer {
+    padding: 20px;
+    margin-top: 40px;
+    color: white;
+    background-color: var(--dark-color);
+    text-align: center;
+}
+
+/* --- RESPONSIVE (MOBIL) --- */
+@media (max-width: 768px) {
+    header #branding,
+    header nav,
+    header nav li,
+    .box {
+        float: none;
+        text-align: center;
+        width: 100%;
+        display: block;
+    }
+    
+    header nav ul {
+        display: none; /* Ascundem meniul initial pe mobil */
+        background-color: var(--dark-color);
+        padding-bottom: 20px;
+    }
+
+    /* Clasa care va fi adaugata cu JS pentru a arata meniul */
+    header nav ul.active {
+        display: block;
+        animation: slideInFromTop 0.3s ease;
+    }
+
+    /* Butonul Hamburger (vizibil doar pe mobil) */
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        color: white;
+        font-size: 30px;
+        cursor: pointer;
+    }
+    
+    #showcase h1 { font-size: 30px; }
+}
+
+@media (min-width: 769px) {
+    .menu-toggle { display: none; } /* Ascundem hamburgerul pe desktop */
+    header nav ul { display: block !important; }
+}
